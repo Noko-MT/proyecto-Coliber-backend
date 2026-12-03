@@ -6,7 +6,7 @@ import lombok.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "detalle_pedido")
+@Table(name = "Detalle_Pedido")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,15 +17,11 @@ public class DetallePedido {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_detalle")
-    private Long idDetalle;
 
-    @ManyToOne
-    @JoinColumn(name = "id_pedido")
-    private Pedido pedido;
-
-    @Column(name = "id_libro")
-    private Long idLibro;
+    //  PK
+    @Column(name = "ID_detalle")
+    private Long IDDetalle;
+    // ==============================================================================================================
 
     private Integer cantidad;
 
@@ -33,4 +29,14 @@ public class DetallePedido {
     private BigDecimal precioUnitario;
 
     private BigDecimal subtotal;
+    @ManyToOne
+
+    // ============================================================================================================
+
+    //  FK
+    @JoinColumn(name = "id_pedido")
+    private Pedido pedido;
+
+    @Column(name = "id_libro")
+    private Long idLibro;
 }

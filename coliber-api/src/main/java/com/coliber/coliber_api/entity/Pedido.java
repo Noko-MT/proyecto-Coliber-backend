@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "pedido")
+@Table(name = "Pedido")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,14 +19,11 @@ public class Pedido {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_pedido")
-    private Long idPedido;
 
-    @Column(name = "id_cliente")
-    private Long idCliente;
-
-    @Column(name = "id_direccion")
-    private Long idDireccion;
+    //  PK
+    @Column(name = "ID_pedido")
+    private Long IDPedido;
+    // ==============================================================================================================
 
     @Column(name = "fecha_pedido")
     private LocalDateTime fechaPedido;
@@ -47,10 +44,23 @@ public class Pedido {
     @Column(name = "metodo_pago")
     private String metodoPago;
 
+    // ========================================================
+
+    //  FK
+    @Column(name = "id_usuario")
+    private Long idUsuario;
+
+    @Column(name = "id_direccion")
+    private Long idDireccion;
+
+   //=========================================================
+
     @OneToMany(
             mappedBy = "pedido",
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+
     private List<DetallePedido> detalles;
+
 }
