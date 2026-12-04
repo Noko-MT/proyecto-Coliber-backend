@@ -1,0 +1,77 @@
+
+package com.coliber.coliber_api.service;
+
+import com.coliber.coliber_api.model.Carrito;
+import com.coliber.coliber_api.model.Cliente;
+import com.coliber.coliber_api.model.DetalleCarrito;
+import com.coliber.coliber_api.repository.CarritoRepository;
+import com.coliber.coliber_api.repository.ClienteRepository;
+import com.coliber.coliber_api.repository.DetalleCarritoRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class CarritoService {
+
+    private final CarritoRepository carritoRepository;
+    private final ClienteRepository clienteRepository;
+    private final DetalleCarritoRepository detalleCarritoRepository;
+
+    public CarritoService(
+            CarritoRepository carritoRepository,
+            ClienteRepository clienteRepository,
+            DetalleCarritoRepository detalleCarritoRepository) {
+        this.carritoRepository = carritoRepository;
+        this.clienteRepository = clienteRepository;
+        this.detalleCarritoRepository = detalleCarritoRepository;
+    }
+
+    public List<DetalleCarrito> obtenerPorUsuario(Long idUsuario) {
+        Carrito carrito = carritoRepository.findByClienteIdUsuario(idUsuario)
+                .orElseThrow(() -> new IllegalArgumentException("El usuario no tiene un carrito"));
+
+        return detalleCarritoRepository.findByIdCarrito(carrito.getIdCarrito());
+    }
+
+    @Transactional
+    public DetalleCarrito agregarLibro(Long idUsuario, Long idLibro, Integer cantidad) {
+
+        if (cantidad == null || cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+        }
+
+        Cliente cliente = clienteRepository.findById(idUsuario)
+                .orElseThrow(() -> new IllegalArgumentException("El cliente no existe"));
+
+        Carrito carrito = carritoRepository.findByClienteIdUsuario(idUsuario)
+                .orElseGet(() -> {
+                    Carrito nuevoCarrito = new Carrito();
+                    nuevoCarrito.setCliente(cliente);
+                    return carritoRepository.save(nuevoCarrito);
+                });
+
+        DetalleCarrito detalle = detalleCarritoRepository
+                .findByIdCarritoAndIdLibro(carrito.getIdCarrito(), idLibro)
+                .orElseGet(DetalleCarrito::new);
+
+        detalle.setIdCarrito(carrito.getIdCarrito());
+        detalle.setIdLibro(idLibro);
+
+        int cantidadActual = detalle.getCantidad() == null ? 0 : detalle.getCantidad();
+        detalle.setCantidad(cantidadActual + cantidad);
+        detalle.setCarrito(carrito);
+
+        return detalleCarritoRepository.save(detalle);
+    }
+
+    @Transactional
+    public void eliminarCarrito(Long idUsuario) {
+        Carrito carrito = carritoRepository.findByClienteIdUsuario(idUsuario)
+                .orElseThrow(() -> new IllegalArgumentException("El usuario no tiene un carrito"));
+
+        detalleCarritoRepository.deleteByIdCarrito(carrito.getIdCarrito());
+        carritoRepository.delete(carrito);
+    }
+}
