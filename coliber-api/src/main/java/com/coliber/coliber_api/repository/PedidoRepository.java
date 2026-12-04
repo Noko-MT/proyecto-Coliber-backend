@@ -1,4 +1,10 @@
 package com.coliber.coliber_api.repository;
 
-public class PedidoRepository {
+import com.coliber.coliber_api.entity.Pedido;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface PedidoRepository extends JpaRepository<Pedido, Long> {
+
 }
