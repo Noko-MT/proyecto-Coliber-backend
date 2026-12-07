@@ -33,6 +33,10 @@ public class Usuario {
         this.fechaRegistro = LocalDateTime.now();
     }
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private RolUsuario rol = RolUsuario.CLIENTE;
+
     public Usuario() {
     }
 
@@ -90,5 +94,13 @@ public class Usuario {
 
     public void setFechaRegistro(LocalDateTime fechaRegistro) {
         this.fechaRegistro = fechaRegistro;
+    }
+
+    public RolUsuario getRol() {
+        return rol;
+    }
+
+    public void setRol(RolUsuario rol) {
+        this.rol = rol;
     }
 }
