@@ -1,13 +1,17 @@
+
 package com.coliber.coliber_api.service;
 
+import com.coliber.coliber_api.dto.UsuarioActualizacionRequest;
 import com.coliber.coliber_api.model.Usuario;
 import com.coliber.coliber_api.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+
 @Service
 public class UsuarioService {
+
     private final UsuarioRepository usuarioRepository;
 
     public UsuarioService(UsuarioRepository usuarioRepository) {
@@ -22,28 +26,31 @@ public class UsuarioService {
         return usuarioRepository.findById(id);
     }
 
-    public Usuario crearUsuario(Usuario usuario) {
-        if (usuarioRepository.existsByCorreo(usuario.getCorreo())) {
-            throw new IllegalArgumentException("Ya existe un usuario con ese correo");
-        }
-        return usuarioRepository.save(usuario);
-    }
+    public Optional<Usuario> actualizarUsuario(
+            Long id,
+            UsuarioActualizacionRequest datosActualizados) {
 
-    public Optional<Usuario> actualizarUsuario(Long id, Usuario datosActualizados) {
         Optional<Usuario> existenteOpt = usuarioRepository.findById(id);
+
         if (existenteOpt.isEmpty()) {
             return Optional.empty();
         }
 
-        Usuario usuario = existenteOpt.get();
-        usuario.setNombre(datosActualizados.getNombre());
-        usuario.setCorreo(datosActualizados.getCorreo());
-        usuario.setTelefono(datosActualizados.getTelefono());
-        usuario.setFoto(datosActualizados.getFoto());
+        Optional<Usuario> usuarioConCorreo =
+                usuarioRepository.findByCorreo(datosActualizados.correo());
 
-        if (datosActualizados.getContrasena() != null && !datosActualizados.getContrasena().isBlank()) {
-            usuario.setContrasena(datosActualizados.getContrasena());
+        if (usuarioConCorreo.isPresent()
+                && !usuarioConCorreo.get().getIdUsuario().equals(id)) {
+            throw new IllegalArgumentException(
+                    "El correo ya está registrado por otro usuario");
         }
+
+        Usuario usuario = existenteOpt.get();
+
+        usuario.setNombre(datosActualizados.nombre());
+        usuario.setCorreo(datosActualizados.correo());
+        usuario.setTelefono(datosActualizados.telefono());
+        usuario.setFoto(datosActualizados.foto());
 
         return Optional.of(usuarioRepository.save(usuario));
     }
@@ -52,6 +59,7 @@ public class UsuarioService {
         if (!usuarioRepository.existsById(id)) {
             return false;
         }
+
         usuarioRepository.deleteById(id);
         return true;
     }
