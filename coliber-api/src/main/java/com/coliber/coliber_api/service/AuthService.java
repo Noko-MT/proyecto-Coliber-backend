@@ -1,6 +1,7 @@
 
 package com.coliber.coliber_api.service;
 
+import com.coliber.coliber_api.dto.LoginRequest;
 import com.coliber.coliber_api.dto.RegistroRequest;
 import com.coliber.coliber_api.model.Cliente;
 import com.coliber.coliber_api.model.RolUsuario;
@@ -21,6 +22,7 @@ public class AuthService {
     public AuthService(
             UsuarioRepository usuarioRepository,
             ClienteRepository clienteRepository) {
+
         this.usuarioRepository = usuarioRepository;
         this.clienteRepository = clienteRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
@@ -30,13 +32,17 @@ public class AuthService {
     public Usuario registrar(RegistroRequest datos) {
 
         if (usuarioRepository.existsByCorreo(datos.correo())) {
-            throw new IllegalArgumentException("Ya existe un usuario con ese correo");
+            throw new IllegalArgumentException(
+                    "Ya existe un usuario con ese correo"
+            );
         }
 
         Usuario usuario = new Usuario();
         usuario.setNombre(datos.nombre());
         usuario.setCorreo(datos.correo());
-        usuario.setContrasena(passwordEncoder.encode(datos.contrasena()));
+        usuario.setContrasena(
+                passwordEncoder.encode(datos.contrasena())
+        );
         usuario.setRol(RolUsuario.CLIENTE);
 
         Usuario usuarioGuardado = usuarioRepository.save(usuario);
@@ -46,5 +52,25 @@ public class AuthService {
         clienteRepository.save(cliente);
 
         return usuarioGuardado;
+    }
+
+    @Transactional(readOnly = true)
+    public Usuario iniciarSesion(LoginRequest datos) {
+
+        Usuario usuario = usuarioRepository.findByCorreo(datos.correo())
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Correo o contraseña incorrectos"
+                ));
+
+        if (!passwordEncoder.matches(
+                datos.contrasena(),
+                usuario.getContrasena())) {
+
+            throw new IllegalArgumentException(
+                    "Correo o contraseña incorrectos"
+            );
+        }
+
+        return usuario;
     }
 }
