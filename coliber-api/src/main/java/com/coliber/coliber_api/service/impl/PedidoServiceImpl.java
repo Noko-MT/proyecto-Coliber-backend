@@ -1,20 +1,22 @@
 package com.coliber.coliber_api.service.impl;
 
 import com.coliber.coliber_api.entity.Pedido;
+import com.coliber.coliber_api.exception.RecursoNoEncontradoException;
 import com.coliber.coliber_api.repository.PedidoRepository;
 import com.coliber.coliber_api.service.PedidoService;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-
 @Service
 public class PedidoServiceImpl implements PedidoService {
 
-    @Autowired
-    private PedidoRepository pedidoRepository;
+    private final PedidoRepository pedidoRepository;
+
+    public PedidoServiceImpl(PedidoRepository pedidoRepository) {
+        this.pedidoRepository = pedidoRepository;
+    }
 
     @Override
     public List<Pedido> obtenerTodos() {
@@ -23,7 +25,11 @@ public class PedidoServiceImpl implements PedidoService {
 
     @Override
     public Pedido obtenerPorId(Long id) {
-        return pedidoRepository.findById(id).orElse(null);
+        return pedidoRepository.findById(id)
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException(
+                                "Pedido no encontrado con id: " + id
+                        ));
     }
 
     @Override
@@ -35,51 +41,51 @@ public class PedidoServiceImpl implements PedidoService {
     public Pedido actualizar(Long id, Pedido pedido) {
 
         Pedido pedidoExistente = pedidoRepository.findById(id)
-                .orElse(null);
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException(
+                                "Pedido no encontrado con id: " + id
+                        ));
 
-        if (pedidoExistente != null) {
+        pedidoExistente.setFechaPedido(
+                pedido.getFechaPedido());
 
-            pedidoExistente.setFechaPedido(
-                    pedido.getFechaPedido());
+        pedidoExistente.setEstado(
+                pedido.getEstado());
 
-            pedidoExistente.setEstado(
-                    pedido.getEstado());
+        pedidoExistente.setReferencia(
+                pedido.getReferencia());
 
-            pedidoExistente.setReferencia(
-                    pedido.getReferencia());
+        pedidoExistente.setSubtotal(
+                pedido.getSubtotal());
 
-            pedidoExistente.setSubtotal(
-                    pedido.getSubtotal());
+        pedidoExistente.setDescuento(
+                pedido.getDescuento());
 
-            pedidoExistente.setDescuento(
-                    pedido.getDescuento());
+        pedidoExistente.setCostoEnvio(
+                pedido.getCostoEnvio());
 
-            pedidoExistente.setCostoEnvio(
-                    pedido.getCostoEnvio());
+        pedidoExistente.setTotal(
+                pedido.getTotal());
 
-            pedidoExistente.setTotal(
-                    pedido.getTotal());
+        pedidoExistente.setMetodoPago(
+                pedido.getMetodoPago());
 
-            pedidoExistente.setMetodoPago(
-                    pedido.getMetodoPago());
+        pedidoExistente.setIdUsuario(
+                pedido.getIdUsuario());
 
-            pedidoExistente.setIdUsuario(
-                    pedido.getIdUsuario());
+        pedidoExistente.setIdDireccion(
+                pedido.getIdDireccion());
 
-            pedidoExistente.setIdDireccion(
-                    pedido.getIdDireccion());
-
-            return pedidoRepository.save(pedidoExistente);
-        }
-
-        return null;
+        return pedidoRepository.save(pedidoExistente);
     }
 
     @Override
     public void eliminar(Long id) {
+        if (!pedidoRepository.existsById(id)) {
+            throw new RecursoNoEncontradoException(
+                    "Pedido no encontrado con id: " + id
+            );
+        }
         pedidoRepository.deleteById(id);
     }
-
-
-
 }
