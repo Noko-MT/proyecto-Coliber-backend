@@ -1,8 +1,8 @@
-
 package com.coliber.coliber_api.controller;
 
 import com.coliber.coliber_api.model.DetalleCarrito;
 import com.coliber.coliber_api.service.CarritoService;
+import com.coliber.coliber_api.service.SeguridadService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,13 +14,17 @@ import java.util.List;
 public class CarritoController {
 
     private final CarritoService carritoService;
+    private final SeguridadService seguridadService;
 
-    public CarritoController(CarritoService carritoService) {
+    public CarritoController(CarritoService carritoService,
+                             SeguridadService seguridadService) {
         this.carritoService = carritoService;
+        this.seguridadService = seguridadService;
     }
 
     @GetMapping
     public ResponseEntity<?> obtenerCarrito(@RequestParam Long idUsuario) {
+        seguridadService.verificarPropietario(idUsuario);
         try {
             List<DetalleCarrito> detalles = carritoService.obtenerPorUsuario(idUsuario);
             return ResponseEntity.ok(detalles);
@@ -34,6 +38,7 @@ public class CarritoController {
             @RequestParam Long idUsuario,
             @RequestParam Long idLibro,
             @RequestParam Integer cantidad) {
+        seguridadService.verificarPropietario(idUsuario);
         try {
             DetalleCarrito detalle = carritoService.agregarLibro(
                     idUsuario, idLibro, cantidad
@@ -46,6 +51,7 @@ public class CarritoController {
 
     @DeleteMapping
     public ResponseEntity<?> eliminarCarrito(@RequestParam Long idUsuario) {
+        seguridadService.verificarPropietario(idUsuario);
         try {
             carritoService.eliminarCarrito(idUsuario);
             return ResponseEntity.noContent().build();
