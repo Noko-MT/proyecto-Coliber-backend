@@ -1,11 +1,12 @@
 package com.coliber.coliber_api.service;
 
 import com.coliber.coliber_api.exception.RecursoNoEncontradoException;
-
 import com.coliber.coliber_api.model.Administrador;
+import com.coliber.coliber_api.model.RolUsuario;
 import com.coliber.coliber_api.model.Usuario;
 import com.coliber.coliber_api.repository.AdministradorRepository;
 import com.coliber.coliber_api.repository.UsuarioRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,6 +18,7 @@ public class AdministradorService {
 
     private final AdministradorRepository administradorRepository;
     private final UsuarioRepository usuarioRepository;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public AdministradorService(AdministradorRepository administradorRepository,
                                 UsuarioRepository usuarioRepository) {
@@ -46,12 +48,18 @@ public class AdministradorService {
             if (usuarioRepository.existsByCorreo(usuario.getCorreo())) {
                 throw new IllegalArgumentException("Ya existe un usuario con ese correo");
             }
+            if (usuario.getContrasena() == null || usuario.getContrasena().isBlank()) {
+                throw new IllegalArgumentException("La contraseña del usuario es obligatoria");
+            }
+            usuario.setContrasena(passwordEncoder.encode(usuario.getContrasena()));
+            usuario.setRol(RolUsuario.ADMIN);
             usuario = usuarioRepository.save(usuario);
         } else {
             Long usuarioId = usuario.getIdUsuario();
             usuario = usuarioRepository.findById(usuarioId)
                     .orElseThrow(() -> new IllegalArgumentException(
                             "No existe el usuario con id_usuario " + usuarioId));
+            usuario.setRol(RolUsuario.ADMIN);
         }
 
         administrador.setUsuario(usuario);
@@ -65,7 +73,6 @@ public class AdministradorService {
                     administrador.setCargo(cambios.getCargo());
                     return administradorRepository.save(administrador);
                 })
-
                 .orElseThrow(() -> new RecursoNoEncontradoException(
                         "No existe el administrador con id_usuario " + idUsuario));
     }
