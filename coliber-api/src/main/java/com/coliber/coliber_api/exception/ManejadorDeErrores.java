@@ -38,6 +38,12 @@ public class ManejadorDeErrores {
                 .body(new ErrorResponse(404, ex.getMessage(), Map.of()));
     }
 
+    @ExceptionHandler(AccesoDenegadoException.class)
+    public ResponseEntity<ErrorResponse> accesoDenegado(AccesoDenegadoException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(new ErrorResponse(403, ex.getMessage(), Map.of()));
+    }
+
     @ExceptionHandler(ReglaDeNegocioException.class)
     public ResponseEntity<ErrorResponse> reglaDeNegocio(ReglaDeNegocioException ex) {
         return ResponseEntity.badRequest()

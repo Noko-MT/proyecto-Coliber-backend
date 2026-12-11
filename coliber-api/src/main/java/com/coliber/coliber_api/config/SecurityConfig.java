@@ -63,21 +63,44 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
                 .authorizeHttpRequests(auth -> auth
+
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/registro",
                                 "/api/auth/login"
                         ).permitAll()
+
                         .requestMatchers(
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
-                        .requestMatchers("/api/admin/**")
-                        .hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/libros/**",
+                                "/api/autores/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                "/api/libros/**",
+                                "/api/autores/**"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers("/administradores/**").hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/usuarios",
+                                "/api/clientes",
+                                "/pedidos"
+                        ).hasRole("ADMIN")
+
                         .anyRequest().authenticated()
                 )
+
                 .oauth2ResourceServer(oauth -> oauth
                         .jwt(jwt -> jwt
                                 .jwtAuthenticationConverter(

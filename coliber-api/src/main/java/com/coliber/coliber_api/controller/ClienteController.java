@@ -1,6 +1,8 @@
 package com.coliber.coliber_api.controller;
+
 import com.coliber.coliber_api.model.Cliente;
 import com.coliber.coliber_api.service.ClienteService;
+import com.coliber.coliber_api.service.SeguridadService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,10 +13,14 @@ import java.util.List;
 @RequestMapping("/api/clientes")
 @CrossOrigin(origins = "*")
 public class ClienteController {
-    private final ClienteService clienteService;
 
-    public ClienteController(ClienteService clienteService) {
+    private final ClienteService clienteService;
+    private final SeguridadService seguridadService;
+
+    public ClienteController(ClienteService clienteService,
+                             SeguridadService seguridadService) {
         this.clienteService = clienteService;
+        this.seguridadService = seguridadService;
     }
 
     @GetMapping
@@ -24,6 +30,7 @@ public class ClienteController {
 
     @GetMapping("/{idUsuario}")
     public ResponseEntity<Cliente> buscarPorId(@PathVariable Long idUsuario) {
+        seguridadService.verificarPropietario(idUsuario);
         return clienteService.buscarPorId(idUsuario)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -31,6 +38,7 @@ public class ClienteController {
 
     @PostMapping("/usuario/{idUsuario}")
     public ResponseEntity<?> crearClienteParaUsuario(@PathVariable Long idUsuario) {
+        seguridadService.verificarPropietario(idUsuario);
         try {
             Cliente creado = clienteService.crearClienteParaUsuario(idUsuario);
             return ResponseEntity.status(HttpStatus.CREATED).body(creado);

@@ -2,6 +2,7 @@ package com.coliber.coliber_api.controller;
 
 import com.coliber.coliber_api.entity.Pedido;
 import com.coliber.coliber_api.service.PedidoService;
+import com.coliber.coliber_api.service.SeguridadService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +16,9 @@ public class PedidoController {
     @Autowired
     private PedidoService pedidoService;
 
+    @Autowired
+    private SeguridadService seguridadService;
+
     @GetMapping
     public List<Pedido> obtenerTodos() {
         return pedidoService.obtenerTodos();
@@ -22,11 +26,14 @@ public class PedidoController {
 
     @GetMapping("/{id}")
     public Pedido obtenerPorId(@PathVariable Long id) {
-        return pedidoService.obtenerPorId(id);
+        Pedido pedido = pedidoService.obtenerPorId(id);
+        seguridadService.verificarPropietario(pedido.getIdUsuario());
+        return pedido;
     }
 
     @PostMapping
     public Pedido guardar(@RequestBody Pedido pedido) {
+        seguridadService.verificarPropietario(pedido.getIdUsuario());
         return pedidoService.guardar(pedido);
     }
 
@@ -35,12 +42,16 @@ public class PedidoController {
             @PathVariable Long id,
             @RequestBody Pedido pedido) {
 
+        Pedido existente = pedidoService.obtenerPorId(id);
+        seguridadService.verificarPropietario(existente.getIdUsuario());
+        seguridadService.verificarPropietario(pedido.getIdUsuario());
         return pedidoService.actualizar(id, pedido);
     }
 
     @DeleteMapping("/{id}")
     public void eliminar(@PathVariable Long id) {
+        Pedido existente = pedidoService.obtenerPorId(id);
+        seguridadService.verificarPropietario(existente.getIdUsuario());
         pedidoService.eliminar(id);
     }
-
 }
