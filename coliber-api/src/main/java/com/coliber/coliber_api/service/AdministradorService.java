@@ -1,5 +1,7 @@
 package com.coliber.coliber_api.service;
 
+import com.coliber.coliber_api.exception.RecursoNoEncontradoException;
+
 import com.coliber.coliber_api.model.Administrador;
 import com.coliber.coliber_api.model.Usuario;
 import com.coliber.coliber_api.repository.AdministradorRepository;
@@ -63,13 +65,14 @@ public class AdministradorService {
                     administrador.setCargo(cambios.getCargo());
                     return administradorRepository.save(administrador);
                 })
-                .orElseThrow(() -> new IllegalArgumentException(
+
+                .orElseThrow(() -> new RecursoNoEncontradoException(
                         "No existe el administrador con id_usuario " + idUsuario));
     }
 
     public void eliminar(Long idUsuario) {
         if (!administradorRepository.existsById(idUsuario)) {
-            throw new IllegalArgumentException("No existe el administrador con id_usuario " + idUsuario);
+            throw new RecursoNoEncontradoException("No existe el administrador con id_usuario " + idUsuario);
         }
         administradorRepository.deleteById(idUsuario);
     }
