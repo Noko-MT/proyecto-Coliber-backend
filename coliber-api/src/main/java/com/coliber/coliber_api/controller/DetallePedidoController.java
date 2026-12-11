@@ -1,7 +1,10 @@
 package com.coliber.coliber_api.controller;
 
 import com.coliber.coliber_api.entity.DetallePedido;
+import com.coliber.coliber_api.entity.Pedido;
 import com.coliber.coliber_api.service.DetallePedidoService;
+import com.coliber.coliber_api.service.PedidoService;
+import com.coliber.coliber_api.service.SeguridadService;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -12,13 +15,25 @@ import java.util.List;
 public class DetallePedidoController {
 
     private final DetallePedidoService detallePedidoService;
+    private final PedidoService pedidoService;
+    private final SeguridadService seguridadService;
 
-    public DetallePedidoController(DetallePedidoService detallePedidoService) {
+    public DetallePedidoController(DetallePedidoService detallePedidoService,
+                                   PedidoService pedidoService,
+                                   SeguridadService seguridadService) {
         this.detallePedidoService = detallePedidoService;
+        this.pedidoService = pedidoService;
+        this.seguridadService = seguridadService;
+    }
+
+    private void verificarDuenoDelPedido(Long idPedido) {
+        Pedido pedido = pedidoService.obtenerPorId(idPedido);
+        seguridadService.verificarPropietario(pedido.getIdUsuario());
     }
 
     @GetMapping
     public List<DetallePedido> listar(@PathVariable Long idPedido) {
+        verificarDuenoDelPedido(idPedido);
         return detallePedidoService.listarPorPedido(idPedido);
     }
 
@@ -27,6 +42,7 @@ public class DetallePedidoController {
             @PathVariable Long idPedido,
             @PathVariable Long idDetalle) {
 
+        verificarDuenoDelPedido(idPedido);
         return detallePedidoService.obtenerPorId(idPedido, idDetalle);
     }
 
@@ -35,6 +51,7 @@ public class DetallePedidoController {
             @PathVariable Long idPedido,
             @RequestBody DetallePedido detalle) {
 
+        verificarDuenoDelPedido(idPedido);
         return detallePedidoService.crear(idPedido, detalle);
     }
 
@@ -43,6 +60,7 @@ public class DetallePedidoController {
             @PathVariable Long idPedido,
             @PathVariable Long idDetalle) {
 
+        verificarDuenoDelPedido(idPedido);
         detallePedidoService.eliminar(idPedido, idDetalle);
     }
 }
