@@ -5,6 +5,7 @@ import com.coliber.coliber_api.entity.Pedido;
 import com.coliber.coliber_api.service.DetallePedidoService;
 import com.coliber.coliber_api.service.PedidoService;
 import com.coliber.coliber_api.service.SeguridadService;
+import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -49,7 +50,7 @@ public class DetallePedidoController {
     @PostMapping
     public DetallePedido crear(
             @PathVariable Long idPedido,
-            @RequestBody DetallePedido detalle) {
+            @Valid @RequestBody DetallePedido detalle) {
 
         verificarDuenoDelPedido(idPedido);
         return detallePedidoService.crear(idPedido, detalle);

@@ -2,6 +2,8 @@ package com.coliber.coliber_api.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "direccion")
@@ -17,21 +19,30 @@ public class Direccion {
     @JsonIgnore
     private Cliente cliente;
 
+    @NotBlank(message = "El departamento es obligatorio")
+    @Size(max = 100, message = "El departamento no puede superar 100 caracteres")
     @Column(nullable = false, length = 100)
     private String departamento;
 
+    @NotBlank(message = "La ciudad es obligatoria")
+    @Size(max = 100, message = "La ciudad no puede superar 100 caracteres")
     @Column(nullable = false, length = 100)
     private String ciudad;
 
+    @Size(max = 100, message = "El barrio no puede superar 100 caracteres")
     @Column(length = 100)
     private String barrio;
 
+    @NotBlank(message = "La dirección es obligatoria")
+    @Size(max = 200, message = "La dirección no puede superar 200 caracteres")
     @Column(nullable = false, length = 200)
     private String direccion;
 
+    @Size(max = 200, message = "Los detalles no pueden superar 200 caracteres")
     @Column(name = "detalles_direccion", length = 200)
     private String detallesDireccion;
 
+    @Size(max = 20, message = "El código postal no puede superar 20 caracteres")
     @Column(name = "codigo_postal", length = 20)
     private String codigoPostal;
 

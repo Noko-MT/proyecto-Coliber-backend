@@ -3,6 +3,7 @@ package com.coliber.coliber_api.controller;
 import com.coliber.coliber_api.entity.Pedido;
 import com.coliber.coliber_api.service.PedidoService;
 import com.coliber.coliber_api.service.SeguridadService;
+import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ public class PedidoController {
     }
 
     @PostMapping
-    public Pedido guardar(@RequestBody Pedido pedido) {
+    public Pedido guardar(@Valid @RequestBody Pedido pedido) {
         seguridadService.verificarPropietario(pedido.getIdUsuario());
         return pedidoService.guardar(pedido);
     }
@@ -40,7 +41,7 @@ public class PedidoController {
     @PutMapping("/{id}")
     public Pedido actualizar(
             @PathVariable Long id,
-            @RequestBody Pedido pedido) {
+            @Valid @RequestBody Pedido pedido) {
 
         Pedido existente = pedidoService.obtenerPorId(id);
         seguridadService.verificarPropietario(existente.getIdUsuario());

@@ -1,6 +1,10 @@
 package com.coliber.coliber_api.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -25,19 +29,26 @@ public class Pedido {
     @Column(name = "fecha_pedido")
     private LocalDateTime fechaPedido;
 
+    @Size(max = 50, message = "El estado no puede superar 50 caracteres")
     private String estado;
 
+    @Size(max = 150, message = "La referencia no puede superar 150 caracteres")
     private String referencia;
 
+    @PositiveOrZero(message = "El subtotal no puede ser negativo")
     private BigDecimal subtotal;
 
+    @PositiveOrZero(message = "El descuento no puede ser negativo")
     private BigDecimal descuento;
 
     @Column(name = "costo_envio")
+    @PositiveOrZero(message = "El costo de envío no puede ser negativo")
     private BigDecimal costoEnvio;
 
+    @PositiveOrZero(message = "El total no puede ser negativo")
     private BigDecimal total;
 
+    @Size(max = 50, message = "El método de pago no puede superar 50 caracteres")
     @Column(name = "metodo_pago")
     private String metodoPago;
 
@@ -45,9 +56,13 @@ public class Pedido {
 
     //  FK
     @Column(name = "id_usuario")
+    @NotNull(message = "El usuario del pedido es obligatorio")
+    @Positive(message = "El id del usuario debe ser positivo")
     private Long idUsuario;
 
     @Column(name = "id_direccion")
+    @NotNull(message = "La dirección del pedido es obligatoria")
+    @Positive(message = "El id de la dirección debe ser positivo")
     private Long idDireccion;
 
    //=========================================================

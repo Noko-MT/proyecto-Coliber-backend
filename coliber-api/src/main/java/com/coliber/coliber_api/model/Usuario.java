@@ -2,6 +2,9 @@ package com.coliber.coliber_api.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 @Entity
@@ -13,16 +16,23 @@ public class Usuario {
     @Column(name = "id_usuario")
     private Long idUsuario;
 
+    @NotBlank(message = "El correo es obligatorio")
+    @Email(message = "El correo no tiene un formato válido")
+    @Size(max = 150, message = "El correo no puede superar 150 caracteres")
     @Column(nullable = false, unique = true, length = 150)
     private String correo;
 
+    @NotBlank(message = "La contraseña es obligatoria")
     @Column(nullable = false)
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String contrasena;
 
+    @NotBlank(message = "El nombre es obligatorio")
+    @Size(max = 100, message = "El nombre no puede superar 100 caracteres")
     @Column(nullable = false, length = 100)
     private String nombre;
 
+    @Size(max = 20, message = "El teléfono no puede superar 20 caracteres")
     @Column(length = 20)
     private String telefono;
     private String foto;

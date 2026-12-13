@@ -2,6 +2,7 @@
 package com.coliber.coliber_api.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "detalle_carrito")
@@ -21,6 +22,7 @@ public class DetalleCarrito {
 
     @ManyToOne
     @JoinColumn(name = "id_carrito", insertable = false, updatable = false)
+    @JsonIgnore
     private Carrito carrito;
 
     public DetalleCarrito() {

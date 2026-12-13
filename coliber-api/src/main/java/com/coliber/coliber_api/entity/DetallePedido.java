@@ -2,6 +2,9 @@ package com.coliber.coliber_api.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -24,11 +27,17 @@ public class DetallePedido {
     private Long IDDetalle;
     // ==============================================================================================================
 
+    @NotNull(message = "La cantidad es obligatoria")
+    @Positive(message = "La cantidad debe ser mayor que cero")
     private Integer cantidad;
 
     @Column(name = "precio_unitario")
+    @NotNull(message = "El precio unitario es obligatorio")
+    @PositiveOrZero(message = "El precio unitario no puede ser negativo")
     private BigDecimal precioUnitario;
 
+    @NotNull(message = "El subtotal es obligatorio")
+    @PositiveOrZero(message = "El subtotal no puede ser negativo")
     private BigDecimal subtotal;
     @ManyToOne
 
@@ -40,6 +49,8 @@ public class DetallePedido {
     private Pedido pedido;
 
     @Column(name = "id_libro")
+    @NotNull(message = "El libro es obligatorio")
+    @Positive(message = "El id del libro debe ser positivo")
     private Long idLibro;
 
 

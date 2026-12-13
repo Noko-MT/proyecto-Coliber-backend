@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -24,6 +25,15 @@ public class ManejadorDeErrores {
         }
         return ResponseEntity.badRequest()
                 .body(new ErrorResponse(400, "Hay datos inválidos en la solicitud", campos));
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> parametrosInvalidos(ConstraintViolationException ex) {
+        Map<String, String> campos = new TreeMap<>();
+        ex.getConstraintViolations().forEach(violacion ->
+                campos.put(violacion.getPropertyPath().toString(), violacion.getMessage()));
+        return ResponseEntity.badRequest()
+                .body(new ErrorResponse(400, "Hay parámetros inválidos en la solicitud", campos));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

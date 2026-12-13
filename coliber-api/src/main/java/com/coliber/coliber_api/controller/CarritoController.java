@@ -3,6 +3,8 @@ package com.coliber.coliber_api.controller;
 import com.coliber.coliber_api.model.DetalleCarrito;
 import com.coliber.coliber_api.service.CarritoService;
 import com.coliber.coliber_api.service.SeguridadService;
+import jakarta.validation.constraints.Positive;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,6 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/carrito")
 @CrossOrigin(origins = "*")
+@Validated
 public class CarritoController {
 
     private final CarritoService carritoService;
@@ -23,7 +26,7 @@ public class CarritoController {
     }
 
     @GetMapping
-    public ResponseEntity<?> obtenerCarrito(@RequestParam Long idUsuario) {
+    public ResponseEntity<?> obtenerCarrito(@RequestParam @Positive Long idUsuario) {
         seguridadService.verificarPropietario(idUsuario);
         try {
             List<DetalleCarrito> detalles = carritoService.obtenerPorUsuario(idUsuario);
@@ -35,9 +38,9 @@ public class CarritoController {
 
     @PostMapping
     public ResponseEntity<?> agregarLibro(
-            @RequestParam Long idUsuario,
-            @RequestParam Long idLibro,
-            @RequestParam Integer cantidad) {
+            @RequestParam @Positive Long idUsuario,
+            @RequestParam @Positive Long idLibro,
+            @RequestParam @Positive Integer cantidad) {
         seguridadService.verificarPropietario(idUsuario);
         try {
             DetalleCarrito detalle = carritoService.agregarLibro(
@@ -50,7 +53,7 @@ public class CarritoController {
     }
 
     @DeleteMapping
-    public ResponseEntity<?> eliminarCarrito(@RequestParam Long idUsuario) {
+    public ResponseEntity<?> eliminarCarrito(@RequestParam @Positive Long idUsuario) {
         seguridadService.verificarPropietario(idUsuario);
         try {
             carritoService.eliminarCarrito(idUsuario);

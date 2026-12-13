@@ -3,6 +3,7 @@ package com.coliber.coliber_api.controller;
 import com.coliber.coliber_api.model.Direccion;
 import com.coliber.coliber_api.service.DireccionService;
 import com.coliber.coliber_api.service.SeguridadService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -45,7 +46,7 @@ public class DireccionController {
     }
 
     @PostMapping("/cliente/{idUsuario}")
-    public ResponseEntity<?> crearDireccion(@PathVariable Long idUsuario, @RequestBody Direccion direccion) {
+    public ResponseEntity<?> crearDireccion(@PathVariable Long idUsuario, @Valid @RequestBody Direccion direccion) {
         seguridadService.verificarPropietario(idUsuario);
         try {
             Direccion creada = direccionService.crearDireccion(idUsuario, direccion);
@@ -56,7 +57,7 @@ public class DireccionController {
     }
 
     @PutMapping("/{idDireccion}")
-    public ResponseEntity<Direccion> actualizarDireccion(@PathVariable Long idDireccion, @RequestBody Direccion direccion) {
+    public ResponseEntity<Direccion> actualizarDireccion(@PathVariable Long idDireccion, @Valid @RequestBody Direccion direccion) {
         verificarDuenoDeDireccion(idDireccion);
         return direccionService.actualizarDireccion(idDireccion, direccion)
                 .map(ResponseEntity::ok)

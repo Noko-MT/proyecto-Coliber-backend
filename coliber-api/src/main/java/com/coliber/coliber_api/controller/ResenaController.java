@@ -3,6 +3,7 @@ package com.coliber.coliber_api.controller;
 
 import com.coliber.coliber_api.model.Resena;
 import com.coliber.coliber_api.service.ResenaService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ public class ResenaController {
     }
 
     @PostMapping
-    public ResponseEntity<?> crearResena(@RequestBody Resena resena) {
+    public ResponseEntity<?> crearResena(@Valid @RequestBody Resena resena) {
         try {
             Resena creada = resenaService.guardar(resena);
             return ResponseEntity.status(HttpStatus.CREATED).body(creada);
