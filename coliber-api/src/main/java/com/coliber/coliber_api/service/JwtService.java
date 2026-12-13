@@ -11,20 +11,21 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
-import java.util.Base64;
+import java.time.temporal.ChronoUnit;
 
 @Service
 public class JwtService {
 
     private final JwtEncoder jwtEncoder;
-    private final long expirationMs;
+    private final long expirationMinutes;
 
     public JwtService(
-            @Value("${app.jwt.secret}") String secret,
-            @Value("${app.jwt.expiration-ms}") long expirationMs) {
+            @Value("${jwt.secreto}") String secret,
+            @Value("${jwt.minutos}") long expirationMinutes) {
 
-        byte[] keyBytes = Base64.getDecoder().decode(secret);
+        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
 
         SecretKey key = new SecretKeySpec(keyBytes, "HmacSHA256");
 
@@ -32,7 +33,7 @@ public class JwtService {
                 new ImmutableSecret<SecurityContext>(key)
         );
 
-        this.expirationMs = expirationMs;
+        this.expirationMinutes = expirationMinutes;
     }
 
     public String generarToken(Usuario usuario) {
@@ -42,7 +43,7 @@ public class JwtService {
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("coliber-api")
                 .issuedAt(ahora)
-                .expiresAt(ahora.plusMillis(expirationMs))
+                .expiresAt(ahora.plus(expirationMinutes, ChronoUnit.MINUTES))
                 .subject(usuario.getCorreo())
                 .claim("idUsuario", usuario.getIdUsuario())
                 .claim("rol", usuario.getRol().name())
