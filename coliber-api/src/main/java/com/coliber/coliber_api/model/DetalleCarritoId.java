@@ -6,13 +6,13 @@ import java.util.Objects;
 
 public class DetalleCarritoId implements Serializable {
 
-    private Long idCarrito;
-    private Long idLibro;
+    private Integer idCarrito;
+    private Integer idLibro;
 
     public DetalleCarritoId() {
     }
 
-    public DetalleCarritoId(Long idCarrito, Long idLibro) {
+    public DetalleCarritoId(Integer idCarrito, Integer idLibro) {
         this.idCarrito = idCarrito;
         this.idLibro = idLibro;
     }

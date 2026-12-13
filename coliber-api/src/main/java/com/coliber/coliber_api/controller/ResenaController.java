@@ -12,7 +12,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/resenas")
-@CrossOrigin(origins = "*")
 public class ResenaController {
 
     private final ResenaService resenaService;
@@ -23,7 +22,7 @@ public class ResenaController {
 
     @GetMapping
     public ResponseEntity<List<Resena>> listarResenas(
-            @RequestParam(required = false) Long idLibro) {
+            @RequestParam(required = false) Integer idLibro) {
 
         if (idLibro != null) {
             return ResponseEntity.ok(resenaService.buscarPorLibro(idLibro));
@@ -43,7 +42,7 @@ public class ResenaController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> eliminarResena(@PathVariable Long id) {
+    public ResponseEntity<?> eliminarResena(@PathVariable Integer id) {
         try {
             resenaService.eliminar(id);
             return ResponseEntity.noContent().build();

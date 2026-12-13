@@ -33,7 +33,7 @@ public class LibroController {
     }
 
     @GetMapping("/{id}")
-    public LibroResponse buscarPorId(@PathVariable Long id) {
+    public LibroResponse buscarPorId(@PathVariable Integer id) {
         return LibroResponse.desde(libroService.buscarPorId(id));
     }
 
@@ -44,12 +44,12 @@ public class LibroController {
     }
 
     @PutMapping("/{id}")
-    public LibroResponse actualizar(@PathVariable Long id, @Valid @RequestBody LibroRequest request) {
+    public LibroResponse actualizar(@PathVariable Integer id, @Valid @RequestBody LibroRequest request) {
         return LibroResponse.desde(libroService.actualizar(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
         libroService.eliminar(id);
         return ResponseEntity.noContent().build();
     }

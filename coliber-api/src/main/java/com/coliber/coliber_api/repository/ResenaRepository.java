@@ -6,9 +6,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface ResenaRepository extends JpaRepository<Resena, Long> {
+public interface ResenaRepository extends JpaRepository<Resena, Integer> {
 
-    List<Resena> findByIdLibro(Long idLibro);
+    List<Resena> findByIdLibro(Integer idLibro);
 
-    List<Resena> findByIdUsuario(Long idUsuario);
+    List<Resena> findByIdUsuario(String idUsuario);
 }

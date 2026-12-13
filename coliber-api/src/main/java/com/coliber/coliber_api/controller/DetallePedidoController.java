@@ -27,21 +27,21 @@ public class DetallePedidoController {
         this.seguridadService = seguridadService;
     }
 
-    private void verificarDuenoDelPedido(Long idPedido) {
+    private void verificarDuenoDelPedido(Integer idPedido) {
         Pedido pedido = pedidoService.obtenerPorId(idPedido);
         seguridadService.verificarPropietario(pedido.getIdUsuario());
     }
 
     @GetMapping
-    public List<DetallePedido> listar(@PathVariable Long idPedido) {
+    public List<DetallePedido> listar(@PathVariable Integer idPedido) {
         verificarDuenoDelPedido(idPedido);
         return detallePedidoService.listarPorPedido(idPedido);
     }
 
     @GetMapping("/{idDetalle}")
     public DetallePedido obtenerPorId(
-            @PathVariable Long idPedido,
-            @PathVariable Long idDetalle) {
+            @PathVariable Integer idPedido,
+            @PathVariable Integer idDetalle) {
 
         verificarDuenoDelPedido(idPedido);
         return detallePedidoService.obtenerPorId(idPedido, idDetalle);
@@ -49,7 +49,7 @@ public class DetallePedidoController {
 
     @PostMapping
     public DetallePedido crear(
-            @PathVariable Long idPedido,
+            @PathVariable Integer idPedido,
             @Valid @RequestBody DetallePedido detalle) {
 
         verificarDuenoDelPedido(idPedido);
@@ -58,8 +58,8 @@ public class DetallePedidoController {
 
     @DeleteMapping("/{idDetalle}")
     public void eliminar(
-            @PathVariable Long idPedido,
-            @PathVariable Long idDetalle) {
+            @PathVariable Integer idPedido,
+            @PathVariable Integer idDetalle) {
 
         verificarDuenoDelPedido(idPedido);
         detallePedidoService.eliminar(idPedido, idDetalle);

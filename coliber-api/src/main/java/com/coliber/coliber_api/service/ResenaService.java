@@ -21,7 +21,7 @@ public class ResenaService {
         return resenaRepository.findAll();
     }
 
-    public List<Resena> buscarPorLibro(Long idLibro) {
+    public List<Resena> buscarPorLibro(Integer idLibro) {
         return resenaRepository.findByIdLibro(idLibro);
     }
 
@@ -37,7 +37,7 @@ public class ResenaService {
         return resenaRepository.save(resena);
     }
 
-    public void eliminar(Long idResena) {
+    public void eliminar(Integer idResena) {
         if (!resenaRepository.existsById(idResena)) {
             throw new IllegalArgumentException("La reseña no existe");
         }

@@ -5,15 +5,16 @@ import java.math.BigDecimal;
 import com.coliber.coliber_api.model.Libro;
 
 public record LibroResponse(
-        Long id,
+        Integer id,
         String nombre,
-        Long idAutor,
+        Integer idAutor,
+        String idAdministrador,
         String autor,
         String descripcion,
         String isbn,
         String editorial,
         String edicion,
-        Short anio,
+        Integer anio,
         BigDecimal precio,
         int stock,
         String imagen,
@@ -25,6 +26,7 @@ public record LibroResponse(
                 libro.getId(),
                 libro.getNombre(),
                 libro.getAutor().getId(),
+                libro.getAdministrador().getIdUsuario(),
                 libro.getAutor().getNombre(),
                 libro.getDescripcion(),
                 libro.getIsbn(),

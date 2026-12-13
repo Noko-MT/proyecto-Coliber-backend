@@ -26,7 +26,7 @@ public class AdministradorController {
     }
 
     @GetMapping("/{idUsuario}")
-    public Administrador buscarPorId(@PathVariable Long idUsuario) {
+    public Administrador buscarPorId(@PathVariable String idUsuario) {
         return administradorService.buscarPorId(idUsuario)
                 .orElseThrow(() -> new RecursoNoEncontradoException(
                         "Administrador no encontrado con id: " + idUsuario
@@ -40,7 +40,7 @@ public class AdministradorController {
 
     @PutMapping("/{idUsuario}")
     public Administrador actualizar(
-            @PathVariable Long idUsuario,
+            @PathVariable String idUsuario,
             @Valid @RequestBody AdministradorActualizacionRequest request) {
 
         Administrador cambios = new Administrador();
@@ -50,7 +50,7 @@ public class AdministradorController {
     }
 
     @DeleteMapping("/{idUsuario}")
-    public void eliminar(@PathVariable Long idUsuario) {
+    public void eliminar(@PathVariable String idUsuario) {
         administradorService.eliminar(idUsuario);
     }
 }

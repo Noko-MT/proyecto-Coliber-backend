@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "Pedido")
+@Table(name = "pedido")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -22,48 +22,56 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     //  PK
-    @Column(name = "ID_pedido")
-    private Long IDPedido;
+    @Column(name = "id_pedido")
+    private Integer IDPedido;
     // ==============================================================================================================
 
     @Column(name = "fecha_pedido")
     private LocalDateTime fechaPedido;
 
-    @Size(max = 50, message = "El estado no puede superar 50 caracteres")
-    private String estado;
+    @NotNull
+    @Size(max = 40, message = "El estado no puede superar 40 caracteres")
+    @Column(nullable = false, length = 40)
+    private String estado = "Pendiente";
 
-    @Size(max = 150, message = "La referencia no puede superar 150 caracteres")
+    @Size(max = 100, message = "La referencia no puede superar 100 caracteres")
+    @Column(unique = true, length = 100)
     private String referencia;
 
+    @NotNull
     @PositiveOrZero(message = "El subtotal no puede ser negativo")
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal subtotal;
 
     @PositiveOrZero(message = "El descuento no puede ser negativo")
-    private BigDecimal descuento;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal descuento = BigDecimal.ZERO;
 
-    @Column(name = "costo_envio")
+    @Column(name = "costo_envio", precision = 10, scale = 2)
     @PositiveOrZero(message = "El costo de envío no puede ser negativo")
-    private BigDecimal costoEnvio;
+    private BigDecimal costoEnvio = BigDecimal.ZERO;
 
+    @NotNull
     @PositiveOrZero(message = "El total no puede ser negativo")
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal total;
 
     @Size(max = 50, message = "El método de pago no puede superar 50 caracteres")
-    @Column(name = "metodo_pago")
+    @NotNull
+    @Column(name = "metodo_pago", nullable = false, length = 50)
     private String metodoPago;
 
     // ========================================================
 
     //  FK
-    @Column(name = "id_usuario")
+    @Column(name = "id_usuario", nullable = false, length = 128)
     @NotNull(message = "El usuario del pedido es obligatorio")
-    @Positive(message = "El id del usuario debe ser positivo")
-    private Long idUsuario;
+    private String idUsuario;
 
-    @Column(name = "id_direccion")
+    @Column(name = "id_direccion", nullable = false)
     @NotNull(message = "La dirección del pedido es obligatoria")
     @Positive(message = "El id de la dirección debe ser positivo")
-    private Long idDireccion;
+    private Integer idDireccion;
 
    //=========================================================
 
@@ -75,15 +83,22 @@ public class Pedido {
 
     private List<DetallePedido> detalles;
 
+    @PrePersist
+    protected void onCreate() {
+        if (fechaPedido == null) {
+            fechaPedido = LocalDateTime.now();
+        }
+    }
+
 
 
    //  getters / setters
 
-    public Long getIDPedido() {
+    public Integer getIDPedido() {
         return IDPedido;
     }
 
-    public void setIDPedido(Long IDPedido) {
+    public void setIDPedido(Integer IDPedido) {
         this.IDPedido = IDPedido;
     }
 
@@ -151,19 +166,19 @@ public class Pedido {
         this.metodoPago = metodoPago;
     }
 
-    public Long getIdUsuario() {
+    public String getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(Long idUsuario) {
+    public void setIdUsuario(String idUsuario) {
         this.idUsuario = idUsuario;
     }
 
-    public Long getIdDireccion() {
+    public Integer getIdDireccion() {
         return idDireccion;
     }
 
-    public void setIdDireccion(Long idDireccion) {
+    public void setIdDireccion(Integer idDireccion) {
         this.idDireccion = idDireccion;
     }
 

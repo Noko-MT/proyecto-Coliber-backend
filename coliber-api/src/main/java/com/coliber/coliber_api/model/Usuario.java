@@ -12,9 +12,8 @@ import java.time.LocalDateTime;
 public class Usuario {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_usuario")
-    private Long idUsuario;
+    @Column(name = "id_usuario", length = 128)
+    private String idUsuario;
 
     @NotBlank(message = "El correo es obligatorio")
     @Email(message = "El correo no tiene un formato válido")
@@ -22,8 +21,7 @@ public class Usuario {
     @Column(nullable = false, unique = true, length = 150)
     private String correo;
 
-    @NotBlank(message = "La contraseña es obligatoria")
-    @Column(nullable = false)
+    @Column(length = 255)
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String contrasena;
 
@@ -35,6 +33,7 @@ public class Usuario {
     @Size(max = 20, message = "El teléfono no puede superar 20 caracteres")
     @Column(length = 20)
     private String telefono;
+    @Column(length = 255)
     private String foto;
 
     @Column(name = "fecha_registro", updatable = false)
@@ -46,17 +45,17 @@ public class Usuario {
     }
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(name = "rol", nullable = false, length = 20)
     private RolUsuario rol = RolUsuario.CLIENTE;
 
     public Usuario() {
     }
 
-    public Long getIdUsuario(){
+    public String getIdUsuario(){
         return idUsuario;
     }
 
-    public void setIdUsuario(Long idUsuario) {
+    public void setIdUsuario(String idUsuario) {
         this.idUsuario = idUsuario;
     }
 

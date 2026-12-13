@@ -12,7 +12,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/direcciones")
-@CrossOrigin(origins = "*")
 public class DireccionController {
 
     private final DireccionService direccionService;
@@ -24,7 +23,7 @@ public class DireccionController {
         this.seguridadService = seguridadService;
     }
 
-    private void verificarDuenoDeDireccion(Long idDireccion) {
+    private void verificarDuenoDeDireccion(Integer idDireccion) {
         direccionService.buscarPorId(idDireccion)
                 .ifPresent(direccion -> seguridadService.verificarPropietario(
                         direccion.getCliente().getIdUsuario()
@@ -32,13 +31,13 @@ public class DireccionController {
     }
 
     @GetMapping("/cliente/{idUsuario}")
-    public ResponseEntity<List<Direccion>> listarPorCliente(@PathVariable Long idUsuario) {
+    public ResponseEntity<List<Direccion>> listarPorCliente(@PathVariable String idUsuario) {
         seguridadService.verificarPropietario(idUsuario);
         return ResponseEntity.ok(direccionService.listarPorCliente(idUsuario));
     }
 
     @GetMapping("/{idDireccion}")
-    public ResponseEntity<Direccion> buscarPorId(@PathVariable Long idDireccion) {
+    public ResponseEntity<Direccion> buscarPorId(@PathVariable Integer idDireccion) {
         verificarDuenoDeDireccion(idDireccion);
         return direccionService.buscarPorId(idDireccion)
                 .map(ResponseEntity::ok)
@@ -46,7 +45,7 @@ public class DireccionController {
     }
 
     @PostMapping("/cliente/{idUsuario}")
-    public ResponseEntity<?> crearDireccion(@PathVariable Long idUsuario, @Valid @RequestBody Direccion direccion) {
+    public ResponseEntity<?> crearDireccion(@PathVariable String idUsuario, @Valid @RequestBody Direccion direccion) {
         seguridadService.verificarPropietario(idUsuario);
         try {
             Direccion creada = direccionService.crearDireccion(idUsuario, direccion);
@@ -57,7 +56,7 @@ public class DireccionController {
     }
 
     @PutMapping("/{idDireccion}")
-    public ResponseEntity<Direccion> actualizarDireccion(@PathVariable Long idDireccion, @Valid @RequestBody Direccion direccion) {
+    public ResponseEntity<Direccion> actualizarDireccion(@PathVariable Integer idDireccion, @Valid @RequestBody Direccion direccion) {
         verificarDuenoDeDireccion(idDireccion);
         return direccionService.actualizarDireccion(idDireccion, direccion)
                 .map(ResponseEntity::ok)
@@ -65,7 +64,7 @@ public class DireccionController {
     }
 
     @DeleteMapping("/{idDireccion}")
-    public ResponseEntity<Void> eliminarDireccion(@PathVariable Long idDireccion) {
+    public ResponseEntity<Void> eliminarDireccion(@PathVariable Integer idDireccion) {
         verificarDuenoDeDireccion(idDireccion);
         if (!direccionService.eliminarDireccion(idDireccion)) {
             return ResponseEntity.notFound().build();

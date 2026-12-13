@@ -10,9 +10,9 @@ import java.util.Optional;
 
 public interface DetalleCarritoRepository extends JpaRepository<DetalleCarrito, DetalleCarritoId> {
 
-    List<DetalleCarrito> findByIdCarrito(Long idCarrito);
+    List<DetalleCarrito> findByIdCarrito(Integer idCarrito);
 
-    Optional<DetalleCarrito> findByIdCarritoAndIdLibro(Long idCarrito, Long idLibro);
+    Optional<DetalleCarrito> findByIdCarritoAndIdLibro(Integer idCarrito, Integer idLibro);
 
-    void deleteByIdCarrito(Long idCarrito);
+    void deleteByIdCarrito(Integer idCarrito);
 }

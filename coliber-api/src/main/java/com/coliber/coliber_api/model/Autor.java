@@ -16,9 +16,9 @@ public class Autor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_autor")
-    private Long id;
+    private Integer id;
 
-    @Column(name = "nombre", nullable = false, length = 200)
+    @Column(name = "nombre", nullable = false, length = 120)
     private String nombre;
 
     @Column(name = "biografia", columnDefinition = "text")
@@ -30,7 +30,7 @@ public class Autor {
     public Autor() {
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 

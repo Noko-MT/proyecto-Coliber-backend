@@ -26,7 +26,7 @@ public class PedidoController {
     }
 
     @GetMapping("/{id}")
-    public Pedido obtenerPorId(@PathVariable Long id) {
+    public Pedido obtenerPorId(@PathVariable Integer id) {
         Pedido pedido = pedidoService.obtenerPorId(id);
         seguridadService.verificarPropietario(pedido.getIdUsuario());
         return pedido;
@@ -40,7 +40,7 @@ public class PedidoController {
 
     @PutMapping("/{id}")
     public Pedido actualizar(
-            @PathVariable Long id,
+            @PathVariable Integer id,
             @Valid @RequestBody Pedido pedido) {
 
         Pedido existente = pedidoService.obtenerPorId(id);
@@ -50,7 +50,7 @@ public class PedidoController {
     }
 
     @DeleteMapping("/{id}")
-    public void eliminar(@PathVariable Long id) {
+    public void eliminar(@PathVariable Integer id) {
         Pedido existente = pedidoService.obtenerPorId(id);
         seguridadService.verificarPropietario(existente.getIdUsuario());
         pedidoService.eliminar(id);

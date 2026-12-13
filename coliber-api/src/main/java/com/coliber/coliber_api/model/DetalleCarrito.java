@@ -11,11 +11,11 @@ public class DetalleCarrito {
 
     @Id
     @Column(name = "id_carrito")
-    private Long idCarrito;
+    private Integer idCarrito;
 
     @Id
     @Column(name = "id_libro")
-    private Long idLibro;
+    private Integer idLibro;
 
     @Column(name = "cantidad", nullable = false)
     private Integer cantidad;
@@ -28,19 +28,19 @@ public class DetalleCarrito {
     public DetalleCarrito() {
     }
 
-    public Long getIdCarrito() {
+    public Integer getIdCarrito() {
         return idCarrito;
     }
 
-    public void setIdCarrito(Long idCarrito) {
+    public void setIdCarrito(Integer idCarrito) {
         this.idCarrito = idCarrito;
     }
 
-    public Long getIdLibro() {
+    public Integer getIdLibro() {
         return idLibro;
     }
 
-    public void setIdLibro(Long idLibro) {
+    public void setIdLibro(Integer idLibro) {
         this.idLibro = idLibro;
     }
 

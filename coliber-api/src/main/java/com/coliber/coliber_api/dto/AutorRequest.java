@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 
 public record AutorRequest(
         @NotBlank(message = "El nombre del autor es obligatorio")
-        @Size(max = 200, message = "El nombre no puede superar 200 caracteres")
+        @Size(max = 120, message = "El nombre no puede superar 120 caracteres")
         String nombre,
         String biografia,
         LocalDate fechaNacimiento

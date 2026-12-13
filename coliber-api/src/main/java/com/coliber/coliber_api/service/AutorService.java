@@ -21,7 +21,7 @@ public class AutorService {
         return autorRepository.findAll();
     }
 
-    public Autor buscarPorId(Long id) {
+    public Autor buscarPorId(Integer id) {
         return autorRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el autor con id " + id));
     }
@@ -30,7 +30,7 @@ public class AutorService {
         return autorRepository.save(request.aEntidad());
     }
 
-    public Autor actualizar(Long id, AutorRequest request) {
+    public Autor actualizar(Integer id, AutorRequest request) {
         Autor autor = buscarPorId(id);
         autor.setNombre(request.nombre());
         autor.setBiografia(request.biografia());
@@ -38,7 +38,7 @@ public class AutorService {
         return autorRepository.save(autor);
     }
 
-    public void eliminar(Long id) {
+    public void eliminar(Integer id) {
         autorRepository.delete(buscarPorId(id));
     }
 }

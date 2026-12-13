@@ -18,49 +18,53 @@ public class Libro {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_libro")
-    private Long id;
+    private Integer id;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_autor", nullable = false)
     private Autor autor;
 
-    @Column(name = "nombre", nullable = false, length = 255)
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_administrador", nullable = false)
+    private Administrador administrador;
+
+    @Column(name = "nombre", nullable = false, length = 200)
     private String nombre;
 
     @Column(name = "descripcion", columnDefinition = "text")
     private String descripcion;
 
-    @Column(name = "isbn", length = 30)
+    @Column(name = "isbn", length = 20, unique = true)
     private String isbn;
 
-    @Column(name = "editorial", length = 150)
+    @Column(name = "editorial", length = 100)
     private String editorial;
 
-    @Column(name = "edicion", length = 100)
+    @Column(name = "edicion", length = 50)
     private String edicion;
 
     @Column(name = "anio")
-    private Short anio;
+    private Integer anio;
 
-    @Column(name = "precio", nullable = false, precision = 12, scale = 2)
+    @Column(name = "precio", nullable = false, precision = 10, scale = 2)
     private BigDecimal precio;
 
     @Column(name = "stock", nullable = false)
     private int stock;
 
-    @Column(name = "imagen", columnDefinition = "text")
+    @Column(name = "imagen", length = 255)
     private String imagen;
 
     @Column(name = "estado", length = 30)
-    private String estado;
+    private String estado = "Disponible";
 
-    @Column(name = "categoria", length = 100)
+    @Column(name = "categoria", length = 80)
     private String categoria;
 
     public Libro() {
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
@@ -70,6 +74,14 @@ public class Libro {
 
     public void setAutor(Autor autor) {
         this.autor = autor;
+    }
+
+    public Administrador getAdministrador() {
+        return administrador;
+    }
+
+    public void setAdministrador(Administrador administrador) {
+        this.administrador = administrador;
     }
 
     public String getNombre() {
@@ -112,11 +124,11 @@ public class Libro {
         this.edicion = edicion;
     }
 
-    public Short getAnio() {
+    public Integer getAnio() {
         return anio;
     }
 
-    public void setAnio(Short anio) {
+    public void setAnio(Integer anio) {
         this.anio = anio;
     }
 

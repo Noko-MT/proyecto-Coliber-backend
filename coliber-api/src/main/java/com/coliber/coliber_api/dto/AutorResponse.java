@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import com.coliber.coliber_api.model.Autor;
 
 public record AutorResponse(
-        Long id,
+        Integer id,
         String nombre,
         String biografia,
         LocalDate fechaNacimiento

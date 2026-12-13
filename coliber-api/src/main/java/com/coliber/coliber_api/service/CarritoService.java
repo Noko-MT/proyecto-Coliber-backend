@@ -28,7 +28,7 @@ public class CarritoService {
         this.detalleCarritoRepository = detalleCarritoRepository;
     }
 
-    public List<DetalleCarrito> obtenerPorUsuario(Long idUsuario) {
+    public List<DetalleCarrito> obtenerPorUsuario(String idUsuario) {
         Carrito carrito = carritoRepository.findByClienteIdUsuario(idUsuario)
                 .orElseThrow(() -> new IllegalArgumentException("El usuario no tiene un carrito"));
 
@@ -36,7 +36,7 @@ public class CarritoService {
     }
 
     @Transactional
-    public DetalleCarrito agregarLibro(Long idUsuario, Long idLibro, Integer cantidad) {
+    public DetalleCarrito agregarLibro(String idUsuario, Integer idLibro, Integer cantidad) {
 
         if (cantidad == null || cantidad <= 0) {
             throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
@@ -67,7 +67,7 @@ public class CarritoService {
     }
 
     @Transactional
-    public void eliminarCarrito(Long idUsuario) {
+    public void eliminarCarrito(String idUsuario) {
         Carrito carrito = carritoRepository.findByClienteIdUsuario(idUsuario)
                 .orElseThrow(() -> new IllegalArgumentException("El usuario no tiene un carrito"));
 

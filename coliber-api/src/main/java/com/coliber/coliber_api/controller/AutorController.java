@@ -33,7 +33,7 @@ public class AutorController {
     }
 
     @GetMapping("/{id}")
-    public AutorResponse buscarPorId(@PathVariable Long id) {
+    public AutorResponse buscarPorId(@PathVariable Integer id) {
         return AutorResponse.desde(autorService.buscarPorId(id));
     }
 
@@ -44,12 +44,12 @@ public class AutorController {
     }
 
     @PutMapping("/{id}")
-    public AutorResponse actualizar(@PathVariable Long id, @Valid @RequestBody AutorRequest request) {
+    public AutorResponse actualizar(@PathVariable Integer id, @Valid @RequestBody AutorRequest request) {
         return AutorResponse.desde(autorService.actualizar(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
         autorService.eliminar(id);
         return ResponseEntity.noContent().build();
     }

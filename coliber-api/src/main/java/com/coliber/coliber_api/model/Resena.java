@@ -17,21 +17,21 @@ public class Resena {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_resena")
-    private Long idResena;
+    private Integer idResena;
 
     @NotNull(message = "El usuario es obligatorio")
     @Positive(message = "El id del usuario debe ser positivo")
-    @Column(name = "id_usuario", nullable = false)
-    private Long idUsuario;
+    @Column(name = "id_usuario", nullable = false, length = 128)
+    private String idUsuario;
 
     @NotNull(message = "El libro es obligatorio")
     @Positive(message = "El id del libro debe ser positivo")
     @Column(name = "id_libro", nullable = false)
-    private Long idLibro;
+    private Integer idLibro;
 
     @NotBlank(message = "El título es obligatorio")
-    @Size(max = 255, message = "El título no puede superar 255 caracteres")
-    @Column(name = "titulo", nullable = false)
+    @Size(max = 120, message = "El título no puede superar 120 caracteres")
+    @Column(name = "titulo", nullable = false, length = 120)
     private String titulo;
 
     @NotNull(message = "La calificación es obligatoria")
@@ -40,8 +40,7 @@ public class Resena {
     @Column(name = "calificacion", nullable = false)
     private Integer calificacion;
 
-    @Size(max = 2000, message = "El comentario no puede superar 2000 caracteres")
-    @Column(name = "comentario")
+    @Column(name = "comentario", columnDefinition = "text")
     private String comentario;
 
     @Column(name = "fecha", updatable = false)
@@ -55,27 +54,27 @@ public class Resena {
         this.fecha = LocalDateTime.now();
     }
 
-    public Long getIdResena() {
+    public Integer getIdResena() {
         return idResena;
     }
 
-    public void setIdResena(Long idResena) {
+    public void setIdResena(Integer idResena) {
         this.idResena = idResena;
     }
 
-    public Long getIdUsuario() {
+    public String getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(Long idUsuario) {
+    public void setIdUsuario(String idUsuario) {
         this.idUsuario = idUsuario;
     }
 
-    public Long getIdLibro() {
+    public Integer getIdLibro() {
         return idLibro;
     }
 
-    public void setIdLibro(Long idLibro) {
+    public void setIdLibro(Integer idLibro) {
         this.idLibro = idLibro;
     }
 

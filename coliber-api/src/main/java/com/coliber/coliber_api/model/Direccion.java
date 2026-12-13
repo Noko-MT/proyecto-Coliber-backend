@@ -12,7 +12,7 @@ public class Direccion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_direccion")
-    private Long idDireccion;
+    private Integer idDireccion;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_usuario", nullable = false)
@@ -20,26 +20,26 @@ public class Direccion {
     private Cliente cliente;
 
     @NotBlank(message = "El departamento es obligatorio")
-    @Size(max = 100, message = "El departamento no puede superar 100 caracteres")
-    @Column(nullable = false, length = 100)
+    @Size(max = 80, message = "El departamento no puede superar 80 caracteres")
+    @Column(nullable = false, length = 80)
     private String departamento;
 
     @NotBlank(message = "La ciudad es obligatoria")
-    @Size(max = 100, message = "La ciudad no puede superar 100 caracteres")
-    @Column(nullable = false, length = 100)
+    @Size(max = 80, message = "La ciudad no puede superar 80 caracteres")
+    @Column(nullable = false, length = 80)
     private String ciudad;
 
-    @Size(max = 100, message = "El barrio no puede superar 100 caracteres")
-    @Column(length = 100)
+    @Size(max = 80, message = "El barrio no puede superar 80 caracteres")
+    @Column(length = 80)
     private String barrio;
 
     @NotBlank(message = "La dirección es obligatoria")
-    @Size(max = 200, message = "La dirección no puede superar 200 caracteres")
-    @Column(nullable = false, length = 200)
+    @Size(max = 150, message = "La dirección no puede superar 150 caracteres")
+    @Column(nullable = false, length = 150)
     private String direccion;
 
-    @Size(max = 200, message = "Los detalles no pueden superar 200 caracteres")
-    @Column(name = "detalles_direccion", length = 200)
+    @Size(max = 150, message = "Los detalles no pueden superar 150 caracteres")
+    @Column(name = "detalles_direccion", length = 150)
     private String detallesDireccion;
 
     @Size(max = 20, message = "El código postal no puede superar 20 caracteres")
@@ -49,11 +49,11 @@ public class Direccion {
     public Direccion() {
     }
 
-    public Long getIdDireccion() {
+    public Integer getIdDireccion() {
         return idDireccion;
     }
 
-    public void setIdDireccion(Long idDireccion) {
+    public void setIdDireccion(Integer idDireccion) {
         this.idDireccion = idDireccion;
     }
 

@@ -10,7 +10,7 @@ import lombok.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "Detalle_Pedido")
+@Table(name = "detalle_pedido")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -23,44 +23,46 @@ public class DetallePedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     //  PK
-    @Column(name = "ID_detalle")
-    private Long IDDetalle;
+    @Column(name = "id_detalle")
+    private Integer IDDetalle;
     // ==============================================================================================================
 
+    @Column(nullable = false)
     @NotNull(message = "La cantidad es obligatoria")
     @Positive(message = "La cantidad debe ser mayor que cero")
     private Integer cantidad;
 
-    @Column(name = "precio_unitario")
+    @Column(name = "precio_unitario", precision = 10, scale = 2, nullable = false)
     @NotNull(message = "El precio unitario es obligatorio")
     @PositiveOrZero(message = "El precio unitario no puede ser negativo")
     private BigDecimal precioUnitario;
 
+    @Column(precision = 10, scale = 2, nullable = false)
     @NotNull(message = "El subtotal es obligatorio")
     @PositiveOrZero(message = "El subtotal no puede ser negativo")
     private BigDecimal subtotal;
-    @ManyToOne
+    @ManyToOne(optional = false)
 
     // ============================================================================================================
 
     //  FK
-    @JoinColumn(name = "id_pedido")
+    @JoinColumn(name = "id_pedido", nullable = false)
     @JsonIgnore
     private Pedido pedido;
 
-    @Column(name = "id_libro")
+    @Column(name = "id_libro", nullable = false)
     @NotNull(message = "El libro es obligatorio")
     @Positive(message = "El id del libro debe ser positivo")
-    private Long idLibro;
+    private Integer idLibro;
 
 
     //  getters / setters
 
-    public Long getIDDetalle() {
+    public Integer getIDDetalle() {
         return IDDetalle;
     }
 
-    public void setIDDetalle(Long IDDetalle) {
+    public void setIDDetalle(Integer IDDetalle) {
         this.IDDetalle = IDDetalle;
     }
 
@@ -96,11 +98,11 @@ public class DetallePedido {
         this.pedido = pedido;
     }
 
-    public Long getIdLibro() {
+    public Integer getIdLibro() {
         return idLibro;
     }
 
-    public void setIdLibro(Long idLibro) {
+    public void setIdLibro(Integer idLibro) {
         this.idLibro = idLibro;
     }
 
