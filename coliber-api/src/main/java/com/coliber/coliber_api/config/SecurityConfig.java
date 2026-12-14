@@ -31,7 +31,7 @@ public class SecurityConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource(
-            @Value("${cors.origenes:http://localhost:3000,http://localhost:5500,http://127.0.0.1:5500}")
+            @Value("${cors.origenes:http://localhost:3000,http://localhost:5500,http://127.0.0.1:5500,https://mateovj03.github.io}")
             String origenes) {
 
         CorsConfiguration configuration = new CorsConfiguration();
