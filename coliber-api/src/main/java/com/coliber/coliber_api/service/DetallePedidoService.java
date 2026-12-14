@@ -24,12 +24,12 @@ public class DetallePedidoService {
     }
 
     @Transactional(readOnly = true)
-    public List<DetallePedido> listarPorPedido(Long idPedido) {
+    public List<DetallePedido> listarPorPedido(Integer idPedido) {
         Pedido pedido = pedidoService.obtenerPorId(idPedido);
         return new ArrayList<>(pedido.getDetalles());
     }
 
-    public DetallePedido obtenerPorId(Long idPedido, Long idDetalle) {
+    public DetallePedido obtenerPorId(Integer idPedido, Integer idDetalle) {
         DetallePedido detalle = detallePedidoRepository.findById(idDetalle)
                 .orElseThrow(() -> new RecursoNoEncontradoException(
                         "Detalle no encontrado con id: " + idDetalle
@@ -43,14 +43,14 @@ public class DetallePedidoService {
         return detalle;
     }
 
-    public DetallePedido crear(Long idPedido, DetallePedido detalle) {
+    public DetallePedido crear(Integer idPedido, DetallePedido detalle) {
         Pedido pedido = pedidoService.obtenerPorId(idPedido);
         detalle.setIDDetalle(null);
         detalle.setPedido(pedido);
         return detallePedidoRepository.save(detalle);
     }
 
-    public void eliminar(Long idPedido, Long idDetalle) {
+    public void eliminar(Integer idPedido, Integer idDetalle) {
         DetallePedido detalle = obtenerPorId(idPedido, idDetalle);
         detallePedidoRepository.delete(detalle);
     }

@@ -22,11 +22,11 @@ public class ClienteService {
         return clienteRepository.findAll();
     }
 
-    public Optional<Cliente> buscarPorId(Long idUsuario) {
+    public Optional<Cliente> buscarPorId(String idUsuario) {
         return clienteRepository.findById(idUsuario);
     }
 
-    public Cliente crearClienteParaUsuario(Long idUsuario) {
+    public Cliente crearClienteParaUsuario(String idUsuario) {
         Usuario usuario = usuarioRepository.findById(idUsuario)
                 .orElseThrow(() -> new IllegalArgumentException("No existe un usuario con el id: " + idUsuario));
 

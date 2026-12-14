@@ -24,7 +24,7 @@ public class PedidoServiceImpl implements PedidoService {
     }
 
     @Override
-    public Pedido obtenerPorId(Long id) {
+    public Pedido obtenerPorId(Integer id) {
         return pedidoRepository.findById(id)
                 .orElseThrow(() ->
                         new RecursoNoEncontradoException(
@@ -38,7 +38,7 @@ public class PedidoServiceImpl implements PedidoService {
     }
 
     @Override
-    public Pedido actualizar(Long id, Pedido pedido) {
+    public Pedido actualizar(Integer id, Pedido pedido) {
 
         Pedido pedidoExistente = pedidoRepository.findById(id)
                 .orElseThrow(() ->
@@ -80,7 +80,7 @@ public class PedidoServiceImpl implements PedidoService {
     }
 
     @Override
-    public void eliminar(Long id) {
+    public void eliminar(Integer id) {
         if (!pedidoRepository.existsById(id)) {
             throw new RecursoNoEncontradoException(
                     "Pedido no encontrado con id: " + id

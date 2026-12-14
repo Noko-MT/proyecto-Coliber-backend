@@ -22,12 +22,12 @@ public class UsuarioService {
         return usuarioRepository.findAll();
     }
 
-    public Optional<Usuario> buscarPorId(Long id) {
+    public Optional<Usuario> buscarPorId(String id) {
         return usuarioRepository.findById(id);
     }
 
     public Optional<Usuario> actualizarUsuario(
-            Long id,
+            String id,
             UsuarioActualizacionRequest datosActualizados) {
 
         Optional<Usuario> existenteOpt = usuarioRepository.findById(id);
@@ -55,7 +55,7 @@ public class UsuarioService {
         return Optional.of(usuarioRepository.save(usuario));
     }
 
-    public boolean eliminarUsuario(Long id) {
+    public boolean eliminarUsuario(String id) {
         if (!usuarioRepository.existsById(id)) {
             return false;
         }

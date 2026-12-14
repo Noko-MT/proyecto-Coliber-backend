@@ -18,15 +18,15 @@ public class DireccionService {
         this.clienteRepository = clienteRepository;
     }
 
-    public List<Direccion> listarPorCliente(Long idUsuario) {
+    public List<Direccion> listarPorCliente(String idUsuario) {
         return direccionRepository.findByClienteIdUsuario(idUsuario);
     }
 
-    public Optional<Direccion> buscarPorId(Long idDireccion) {
+    public Optional<Direccion> buscarPorId(Integer idDireccion) {
         return direccionRepository.findById(idDireccion);
     }
 
-    public Direccion crearDireccion(Long idUsuario, Direccion direccion) {
+    public Direccion crearDireccion(String idUsuario, Direccion direccion) {
         Cliente cliente = clienteRepository.findById(idUsuario)
                 .orElseThrow(() -> new IllegalArgumentException("No existe un cliente con el id: " + idUsuario));
 
@@ -34,7 +34,7 @@ public class DireccionService {
         return direccionRepository.save(direccion);
     }
 
-    public Optional<Direccion> actualizarDireccion(Long idDireccion, Direccion datosActualizados) {
+    public Optional<Direccion> actualizarDireccion(Integer idDireccion, Direccion datosActualizados) {
         Optional<Direccion> existenteOpt = direccionRepository.findById(idDireccion);
         if (existenteOpt.isEmpty()) {
             return Optional.empty();
@@ -51,7 +51,7 @@ public class DireccionService {
         return Optional.of(direccionRepository.save(direccion));
     }
 
-    public boolean eliminarDireccion(Long idDireccion) {
+    public boolean eliminarDireccion(Integer idDireccion) {
         if (!direccionRepository.existsById(idDireccion)) {
             return false;
         }

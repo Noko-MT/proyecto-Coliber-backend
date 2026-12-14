@@ -10,11 +10,10 @@ import org.springframework.stereotype.Service;
 @Service
 public class SeguridadService {
 
-    public Long obtenerIdUsuarioActual() {
+    public String obtenerIdUsuarioActual() {
         Authentication autenticacion = SecurityContextHolder.getContext().getAuthentication();
         Jwt token = (Jwt) autenticacion.getPrincipal();
-        Number idUsuario = token.getClaim("idUsuario");
-        return idUsuario.longValue();
+        return token.getClaimAsString("idUsuario");
     }
 
     public boolean esAdmin() {
@@ -23,7 +22,7 @@ public class SeguridadService {
                 .anyMatch(permiso -> permiso.getAuthority().equals("ROLE_ADMIN"));
     }
 
-    public void verificarPropietario(Long idPropietario) {
+    public void verificarPropietario(String idPropietario) {
         if (esAdmin()) {
             return;
         }

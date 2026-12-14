@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class AdministradorService {
@@ -30,7 +31,7 @@ public class AdministradorService {
         return administradorRepository.findAll();
     }
 
-    public Optional<Administrador> buscarPorId(Long idUsuario) {
+    public Optional<Administrador> buscarPorId(String idUsuario) {
         return administradorRepository.findById(idUsuario);
     }
 
@@ -42,6 +43,7 @@ public class AdministradorService {
 
         Usuario usuario = administrador.getUsuario();
         if (usuario.getIdUsuario() == null) {
+            usuario.setIdUsuario(UUID.randomUUID().toString());
             if (usuario.getCorreo() == null || usuario.getCorreo().isBlank()) {
                 throw new IllegalArgumentException("El correo del usuario es obligatorio");
             }
@@ -55,7 +57,7 @@ public class AdministradorService {
             usuario.setRol(RolUsuario.ADMIN);
             usuario = usuarioRepository.save(usuario);
         } else {
-            Long usuarioId = usuario.getIdUsuario();
+            String usuarioId = usuario.getIdUsuario();
             usuario = usuarioRepository.findById(usuarioId)
                     .orElseThrow(() -> new IllegalArgumentException(
                             "No existe el usuario con id_usuario " + usuarioId));
@@ -67,7 +69,7 @@ public class AdministradorService {
         return administradorRepository.save(administrador);
     }
 
-    public Administrador actualizar(Long idUsuario, Administrador cambios) {
+    public Administrador actualizar(String idUsuario, Administrador cambios) {
         return administradorRepository.findById(idUsuario)
                 .map(administrador -> {
                     administrador.setCargo(cambios.getCargo());
@@ -77,7 +79,7 @@ public class AdministradorService {
                         "No existe el administrador con id_usuario " + idUsuario));
     }
 
-    public void eliminar(Long idUsuario) {
+    public void eliminar(String idUsuario) {
         if (!administradorRepository.existsById(idUsuario)) {
             throw new RecursoNoEncontradoException("No existe el administrador con id_usuario " + idUsuario);
         }

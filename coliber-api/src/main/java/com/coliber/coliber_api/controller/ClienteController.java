@@ -11,7 +11,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/clientes")
-@CrossOrigin(origins = "*")
 public class ClienteController {
 
     private final ClienteService clienteService;
@@ -29,7 +28,7 @@ public class ClienteController {
     }
 
     @GetMapping("/{idUsuario}")
-    public ResponseEntity<Cliente> buscarPorId(@PathVariable Long idUsuario) {
+    public ResponseEntity<Cliente> buscarPorId(@PathVariable String idUsuario) {
         seguridadService.verificarPropietario(idUsuario);
         return clienteService.buscarPorId(idUsuario)
                 .map(ResponseEntity::ok)
@@ -37,7 +36,7 @@ public class ClienteController {
     }
 
     @PostMapping("/usuario/{idUsuario}")
-    public ResponseEntity<?> crearClienteParaUsuario(@PathVariable Long idUsuario) {
+    public ResponseEntity<?> crearClienteParaUsuario(@PathVariable String idUsuario) {
         seguridadService.verificarPropietario(idUsuario);
         try {
             Cliente creado = clienteService.crearClienteParaUsuario(idUsuario);

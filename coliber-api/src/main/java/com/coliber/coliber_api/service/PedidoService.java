@@ -8,12 +8,12 @@ public interface PedidoService {
 
     List<Pedido> obtenerTodos();
 
-    Pedido obtenerPorId(Long id);
+    Pedido obtenerPorId(Integer id);
 
     Pedido guardar(Pedido pedido);
 
-    Pedido actualizar(Long id, Pedido pedido);
+    Pedido actualizar(Integer id, Pedido pedido);
 
-    void eliminar(Long id);
+    void eliminar(Integer id);
 
 }

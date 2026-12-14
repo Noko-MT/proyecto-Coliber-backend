@@ -12,7 +12,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/usuarios")
-@CrossOrigin(origins = "*")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -35,7 +34,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable String id) {
         seguridadService.verificarPropietario(id);
         return usuarioService.buscarPorId(id)
                 .map(UsuarioResponse::desde)
@@ -45,7 +44,7 @@ public class UsuarioController {
 
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarUsuario(
-            @PathVariable Long id,
+            @PathVariable String id,
             @Valid @RequestBody UsuarioActualizacionRequest datos) {
 
         seguridadService.verificarPropietario(id);
@@ -61,7 +60,7 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarUsuario(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminarUsuario(@PathVariable String id) {
         seguridadService.verificarPropietario(id);
         if (!usuarioService.eliminarUsuario(id)) {
             return ResponseEntity.notFound().build();

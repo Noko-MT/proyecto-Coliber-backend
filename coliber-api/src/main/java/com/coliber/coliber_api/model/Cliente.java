@@ -8,7 +8,7 @@ import java.util.List;
 @Table(name = "cliente")
 public class Cliente {    @Id
     @Column(name = "id_usuario")
-    private Long idUsuario;
+    private String idUsuario;
 
     @OneToOne
     @MapsId
@@ -21,11 +21,11 @@ public class Cliente {    @Id
     public Cliente() {
     }
 
-    public Long getIdUsuario() {
+    public String getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(Long idUsuario) {
+    public void setIdUsuario(String idUsuario) {
         this.idUsuario = idUsuario;
     }
 

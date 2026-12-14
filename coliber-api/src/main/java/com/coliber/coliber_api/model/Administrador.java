@@ -6,16 +6,26 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "administrador")
 public class Administrador {
 
     @Id
-    private Long idUsuario;
+    @Column(name = "id_usuario", length = 128)
+    private String idUsuario;
 
+    @NotNull(message = "El cargo es obligatorio")
+    @Size(max = 60, message = "El cargo no puede superar 60 caracteres")
+    @Column(nullable = false, length = 60)
     private String cargo;
 
+    @Valid
+    @NotNull(message = "El usuario asociado es obligatorio")
     @MapsId
     @OneToOne(optional = false)
     @JoinColumn(name = "id_usuario")
@@ -24,11 +34,11 @@ public class Administrador {
     public Administrador() {
     }
 
-    public Long getIdUsuario() {
+    public String getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(Long idUsuario) {
+    public void setIdUsuario(String idUsuario) {
         this.idUsuario = idUsuario;
     }
 

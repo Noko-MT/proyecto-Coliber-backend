@@ -11,6 +11,7 @@ import com.coliber.coliber_api.repository.UsuarioRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.UUID;
 
 @Service
 public class AuthService {
@@ -38,6 +39,7 @@ public class AuthService {
         }
 
         Usuario usuario = new Usuario();
+        usuario.setIdUsuario(UUID.randomUUID().toString());
         usuario.setNombre(datos.nombre());
         usuario.setCorreo(datos.correo());
         usuario.setContrasena(
@@ -62,9 +64,8 @@ public class AuthService {
                         "Correo o contraseña incorrectos"
                 ));
 
-        if (!passwordEncoder.matches(
-                datos.contrasena(),
-                usuario.getContrasena())) {
+        if (usuario.getContrasena() == null
+                || !passwordEncoder.matches(datos.contrasena(), usuario.getContrasena())) {
 
             throw new IllegalArgumentException(
                     "Correo o contraseña incorrectos"

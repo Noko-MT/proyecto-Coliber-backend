@@ -7,7 +7,7 @@ import com.coliber.coliber_api.model.Usuario;
 import java.time.LocalDateTime;
 
 public record UsuarioResponse(
-        Long idUsuario,
+        String idUsuario,
         String nombre,
         String correo,
         String telefono,

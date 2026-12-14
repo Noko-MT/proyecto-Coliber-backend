@@ -11,7 +11,7 @@ public class Carrito {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_carrito")
-    private Long idCarrito;
+    private Integer idCarrito;
 
     @OneToOne
     @JoinColumn(name = "id_usuario", nullable = false, unique = true)
@@ -28,11 +28,11 @@ public class Carrito {
         this.fechaCreacion = LocalDateTime.now();
     }
 
-    public Long getIdCarrito() {
+    public Integer getIdCarrito() {
         return idCarrito;
     }
 
-    public void setIdCarrito(Long idCarrito) {
+    public void setIdCarrito(Integer idCarrito) {
         this.idCarrito = idCarrito;
     }
 
