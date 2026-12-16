@@ -6,6 +6,7 @@ import com.coliber.coliber_api.service.SeguridadService;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -49,6 +50,34 @@ public class CarritoController {
             return ResponseEntity.ok(detalle);
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(ex.getMessage());
+        }
+    }
+
+    @PutMapping
+    public ResponseEntity<?> actualizarCantidad(
+            @RequestParam @NotBlank String idUsuario,
+            @RequestParam @Positive Integer idLibro,
+            @RequestParam @Positive Integer cantidad) {
+        seguridadService.verificarPropietario(idUsuario);
+        try {
+            return ResponseEntity.ok(
+                    carritoService.actualizarCantidad(idUsuario, idLibro, cantidad)
+            );
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+        }
+    }
+
+    @DeleteMapping(params = {"idUsuario", "idLibro"})
+    public ResponseEntity<?> eliminarLibro(
+            @RequestParam @NotBlank String idUsuario,
+            @RequestParam @Positive Integer idLibro) {
+        seguridadService.verificarPropietario(idUsuario);
+        try {
+            carritoService.eliminarLibro(idUsuario, idLibro);
+            return ResponseEntity.noContent().build();
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
         }
     }
 
