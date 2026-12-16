@@ -15,4 +15,6 @@ public interface DetalleCarritoRepository extends JpaRepository<DetalleCarrito, 
     Optional<DetalleCarrito> findByIdCarritoAndIdLibro(Integer idCarrito, Integer idLibro);
 
     void deleteByIdCarrito(Integer idCarrito);
+
+    void deleteByIdCarritoAndIdLibro(Integer idCarrito, Integer idLibro);
 }
